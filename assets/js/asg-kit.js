@@ -122,3 +122,47 @@
     }
   };
 })();
+
+/* ---------- code book tab list and the 3-day plan ---------- */
+(function () {
+  ASG.tabs = [
+    ['Index', 'back of Vol. 1', 'Every lookup starts here (headword → sub-entry → Article)'],
+    ['9.4.2.1 / 9.4.2.2', 12, 'Part 9 limits (12.2 m, 600 o.c.) · snow S = 0.55 Ss + Sr'],
+    ['9.8.2.2 / 9.8.3.3', 32, 'Stair headroom 2 050 / 1 950 · flight max 3.7 m'],
+    ['Table 9.8.4.1 · 9.8.4.4', '33–34', 'Rise and run (200/255 private, 180/280 public) · riser and tread tolerances'],
+    ['9.8.5.4', 35, 'Ramp slope (1 in 10 for a house)'],
+    ['9.19.1.3', 126, 'Roof venting air space 63 mm / 25 mm at the eaves'],
+    ['9.20.6.4', 134, 'Brick veneer: 25 mm air space'],
+    ['Table 9.20.9.5', 137, 'Brick tie spacing'],
+    ['9.20.13.8', 141, 'Weep holes 800 mm'],
+    ['Table 9.23.3.4', 157, 'Nailing (headers, tails, trimmers…)'],
+    ['Table 9.23.4.3', 161, 'Steel beams (1 or 2 storeys only)'],
+    ['9.23.5 · 9.23.6.1', 162, 'Holes ¼ depth, notches top only ⅓ · anchor bolts 12.7 mm @ 2.4 m'],
+    ['9.23.7.1 · 9.23.8.1', 164, 'Sill plate 38 × 89 · beam bearing 89 mm'],
+    ['9.23.8.3', 165, 'Built-up beam splices'],
+    ['9.23.9.4 · 9.23.9.5', 166, 'Bridging/strapping 2 100 mm · headers (2 ply > 1.2 m, eng. > 3.2 m)'],
+    ['9.23.9.6 – 9.23.9.9', 167, 'Trimmers (2 ply > 800, eng. > 2 m) · wall offsets 600/900 · cantilevers 400/600'],
+    ['Table 9.23.10.1', 168, 'Studs (+ post-its: wall heights, stud assumptions)'],
+    ['9.23.10.6', 170, 'Studs at openings: doubled ≤ 3 m, tripled > 3 m'],
+    ['9.23.14.3 / .6 / .7', 178, 'Bearing 38 mm · hip/valley +50 mm · collar ties'],
+    ['9.23.14.8', 179, 'Ridge beams (rafter length ≤ 4.9 m)'],
+    ['Table 9.23.15.5-A', 182, 'Subfloor thickness'],
+    ['Table 9.23.4.2-A', 281, 'Floor joists (SPF page)'],
+    ['Table 9.23.4.2-C', 285, 'Ceiling joists (no snow)'],
+    ['Tables D / E', '287 / 289', 'Roof joists (1.0–2.0 / 2.5–3.0 kPa)'],
+    ['Tables F / G', '291 / 293', 'Rafters (1.0–2.0 / 2.5–3.0 kPa)'],
+    ['Tables H / I / J', '295 / 297 / 299', 'Built-up floor beams: 1 / 2 / 3 floors'],
+    ['Table K', 300, 'Glulam floor beams'],
+    ['Table L', 301, 'Built-up ridge beams'],
+    ['Tables 9.23.10.1-A / -B', '312 / 313', '★ Tall wall studs: brick / siding (on the test)'],
+    ['Table 9.23.12.3-C', 322, 'SPF lintels + notes 3, 4, 6'],
+    ['SB-1 Table 2', 'Vol. 2', 'Ss, Sr and q 1/50 for each town']
+  ];
+  ASG.plan = [
+    { d: 'Day 1', items: ['Put tabs in the code book (tab list)', 'TW: the tall wall example, TW1–TW9', 'Tall wall drill: 5 in a row', 'A1 Q1–20 (code lookups)'] },
+    { d: 'Day 2', items: ['A1 Q21–44 (joists, beams, sketch)', 'A2 all', 'Test 1 review Q1', 'Tall wall drill: 5 more'] },
+    { d: 'Day 3 (Tuesday)', items: ['A3 all (lintels, roofs, snow)', 'Test 1 review Q2 and Q3', 'Quizzes (both versions)', 'Knowledge set', 'Redo every question marked "review again"'] },
+    { d: 'Test morning', items: ['Read the tall wall 8-step checklist', 'Check the tabs are in', 'Bring a calculator'] }
+  ];
+  ASG.testDate = '2026-12-16';
+})();

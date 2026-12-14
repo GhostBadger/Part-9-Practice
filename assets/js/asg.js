@@ -26,6 +26,7 @@ INIT.asg = (root) => {
   root.innerHTML = `
     <div class="head"><h2><small>Start here</small>Assignments, step by step</h2>
       <p>Every question from the assignments, worked the way the answer keys do it: what to read, where it is in the code book, the exact line or table cell, and the math. Try it first if you want, then reveal one step at a time.</p></div>
+    <div class="planbar"></div>
     <div class="asg">
       <aside class="asg-nav">
         <div class="setlist" role="tablist" aria-label="Assignment sets"></div>
@@ -248,6 +249,34 @@ INIT.asg = (root) => {
     });
   }
 
-  function renderAll() { renderSets(); renderGrid(); renderHead(); renderQ(); }
+  /* ---------- plan bar: countdown, 3-day plan, code book tab list ---------- */
+  const planDone = store.get('asg:plan', {});
+  function daysLeft() {
+    const t = new Date(ASG.testDate + 'T00:00:00'); const now = new Date(); const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((t - d0) / 86400000);
+  }
+  function renderPlanBar() {
+    const el = $('.planbar', root); const dl = daysLeft();
+    const total = ASG.plan.reduce((n, d) => n + d.items.length, 0), done = Object.values(planDone).filter(Boolean).length;
+    const when = dl > 1 ? `in <b>${dl} days</b>` : dl === 1 ? '<b>tomorrow</b>' : dl === 0 ? '<b>today</b>' : 'done';
+    el.innerHTML = `<div class="pb"><span class="eyebrow">Test 1 · Wed Dec 16</span><span>${when}</span><span class="tiny muted">plan ${done}/${total}</span>
+      <button class="btn sm" type="button" data-pb="plan">3-day plan</button><button class="btn sm" type="button" data-pb="tabs">Code book tab list</button><button class="btn sm red" type="button" data-pb="tw">Tall wall checklist</button></div>`;
+    $$('[data-pb]', el).forEach(b => b.onclick = () => openPB(b.dataset.pb));
+  }
+  function openPB(which) {
+    let inner = '';
+    if (which === 'plan') inner = `<h3>3-day plan</h3><p class="small muted">Tick things off as you go. Saved on this device.</p>` + ASG.plan.map((d, di) => `<div class="pday"><b>${esc(d.d)}</b>${d.items.map((it, ii) => { const k = di + '-' + ii; return `<label class="chk"><input type="checkbox" data-k="${k}"${planDone[k] ? ' checked' : ''}> ${esc(it)}</label>`; }).join('')}</div>`).join('');
+    if (which === 'tabs') inner = `<h3>Tab these pages in your code book</h3><p class="small muted">Page numbers are from the 2024 compendium, Volume 1, Division B, Part 9. The span tables have the SPF rows on the page shown.</p><div class="tscroll"><table class="ct tabl"><tr><th>Tab</th><th>Page</th><th>What it\'s for</th></tr>${ASG.tabs.map(t => `<tr><td class="rh">${esc(t[0])}</td><td>${esc(String(t[1]))}</td><td style="text-align:left;white-space:normal">${esc(t[2])}</td></tr>`).join('')}</table></div>`;
+    if (which === 'tw') { const r = ASG.rules.tall; inner = `<h3>${r.t}</h3>${r.b}<hr>${ASG.rules.tallRead.b}`; }
+    const lb = h(`<div class="lb" role="dialog" aria-label="${which}"><div class="lbcard">${inner}<div class="row"><button class="btn sm" type="button" data-print="1">Print</button></div></div><button type="button">Close ✕</button></div>`);
+    lb.addEventListener('click', ev => {
+      if (ev.target.dataset && ev.target.dataset.print) { document.body.classList.add('printing-lb'); window.print(); setTimeout(() => document.body.classList.remove('printing-lb'), 500); return; }
+      if (ev.target === lb || (ev.target.tagName === 'BUTTON' && !ev.target.dataset.print)) lb.remove();
+    });
+    lb.addEventListener('change', ev => { const k = ev.target.dataset.k; if (k) { planDone[k] = ev.target.checked; store.set('asg:plan', planDone); renderPlanBar(); } });
+    document.body.appendChild(lb);
+  }
+
+  function renderAll() { renderPlanBar(); renderSets(); renderGrid(); renderHead(); renderQ(); }
   renderAll();
 };

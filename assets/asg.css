@@ -93,6 +93,16 @@
 .lbcard{background:var(--sheet);color:var(--ink);border-radius:6px;max-width:760px;max-height:100%;overflow:auto;padding:18px 22px;display:grid;gap:8px}
 .lbcard hr{border:0;border-top:1px solid var(--rule2);width:100%}
 ol.cl{margin:0;padding-left:22px;display:grid;gap:6px}
+/* plan bar */
+.planbar{margin-bottom:12px}
+.pb{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--sheet);border:1px solid var(--rule2);border-radius:var(--r);padding:8px 12px;box-shadow:var(--shadow)}
+.pb .eyebrow{color:var(--red)}
+.pday{display:grid;gap:4px;margin-top:8px}
+.pday b{font-family:var(--f-display);font-size:1.1rem}
+table.ct.tabl{width:100%}
+table.ct.tabl td{white-space:nowrap}
+table.ct.tabl td:last-child{white-space:normal;text-align:left;font-family:var(--f-body)}
+@media print{ body.printing-lb main,body.printing-lb header{display:none!important} body.printing-lb .lb{position:static;background:none;padding:0} body.printing-lb .lb>button,body.printing-lb .lbcard .row{display:none!important} body.printing-lb .lbcard{max-height:none;overflow:visible;box-shadow:none} }
 /* tall wall table: teacher's colour code */
 .sw{display:inline-block;padding:1px 7px;border-radius:3px;margin:2px 2px 2px 0;font-weight:600;color:#111}
 .sw-s,table.ct .tw-s{background:#FFF27A!important;color:#111!important}
