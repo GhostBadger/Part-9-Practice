@@ -46,7 +46,7 @@
         intro: 'This is the exact worked example from the course, split into the 9 small answers you need. Do them in order. The checklist at the end is what to memorise.',
         qs: [
           {
-            n: 1, topic: 'Tall walls', test: true, q: 'Step 1: What is the total height of the tall wall (inches)?',
+            n: 1, topic: 'Tall walls', test: true, q: 'What is the total height of the tall wall (inches)?',
             chk: [{ l: 'inches', t: 'num', v: 204.125, tol: 0.02 }],
             steps: [
               read('A <b>tall wall</b> runs from the first floor all the way up to the second floor ceiling with no floor in between (an open foyer or stairwell). Look at the sketch: the right-hand wall goes straight past the second floor.'),
@@ -71,7 +71,7 @@
             ans: '199.625" / 5070 mm / 5.07 m', ref: 'Tall Wall Example, Step 1'
           },
           {
-            n: 3, topic: 'Tall walls', test: true, q: 'Step 2: Can you pick this stud from the standard stud table, Table 9.23.10.1? If not, where do you go?',
+            n: 3, topic: 'Tall walls', test: true, q: 'Can you pick this stud from the standard stud table, Table 9.23.10.1? If not, where do you go?',
             chk: [{ t: 'pick', v: 'No: Tables 9.23.10.1-A & B', opts: ['Yes: Table 9.23.10.1', 'No: Tables 9.23.10.1-A & B', 'No: it must be engineered'] }],
             steps: [
               read('The post-it rule: "when looking for a stud, <b>always begin with this table</b>" and "if a stud cannot be found in this table, go to Tables 9.23.10.1-A or B".'),
@@ -128,7 +128,7 @@
             ans: '5.5 m → 6.0 m', ref: 'Tall Wall Example, Step 2'
           },
           {
-            n: 8, topic: 'Tall walls', test: true, q: 'Step 3: Specify the tall wall stud for brick veneer.',
+            n: 8, topic: 'Tall walls', test: true, q: 'Specify the tall wall stud for brick veneer.',
             chk: [{ l: 'letter', t: 'pick', v: 'D', opts: ['A', 'B', 'C', 'D', 'N/A'] }, { l: 'stud', t: 'mem', v: { size: '2x6', plies: 2, spacing: 12 } }],
             steps: [
               read('Brick veneer → <b>Table 9.23.10.1-A</b>, page 312 ("Studs With Brick Veneer").'),
@@ -141,7 +141,7 @@
             ans: 'D = 2 ply 2x6 SPF#2 @ 12" OC', ref: 'Table 9.23.10.1-A'
           },
           {
-            n: 9, topic: 'Tall walls', test: true, q: 'Step 4: Specify the tall wall stud for stucco cladding.',
+            n: 9, topic: 'Tall walls', test: true, q: 'Specify the tall wall stud for stucco cladding.',
             chk: [{ l: 'letter', t: 'pick', v: 'B', opts: ['A', 'B', 'C', 'D', 'N/A'] }, { l: 'stud', t: 'mem', v: { size: '2x6', plies: 1, spacing: 12 } }],
             steps: [
               read('Stucco is not brick → <b>Table 9.23.10.1-B</b>, page 313 ("Studs With Siding"). Same four inputs.'),
@@ -206,13 +206,14 @@
     ];
     const steps = [
       read(`A ${w1}' first floor wall, the second floor (${joist} + ${subTxt} subfloor), then a ${w2}' second floor wall, all in one tall wall. ${brick ? 'Brick veneer → Table A.' : (clad === 'stucco' ? 'Stucco is not brick → Table B (siding).' : 'Siding → Table B.')}`),
-      { h: 'Wall height', rule: 'wallH', calc: [`${w1}' wall = ${E.WALLH[w1]}"`, `+ ${joist} = ${E.DEPTH[joist]}"`, `+ subfloor ${subTxt} = ${sub}"`, `+ ${w2}' wall = ${E.WALLH[w2]}"`, `= <b>${fx(H)}"</b>`] },
+      { h: 'Wall height', rule: 'wallH', calc: [`${w1}' wall = ${E.WALLH[w1]}"`, `+ ${joist} = ${E.DEPTH[joist]}"`, `+ subfloor ${subTxt} = ${sub}"`, `+ ${w2}' wall = ${E.WALLH[w2]}"`, `= <b>${fx(H)}"</b>`],
+        dia: { type: 'stack', parts: [{ k: 'wall', h: E.WALLH[w1], label: `1st floor wall (${w1}')`, v: `${E.WALLH[w1]}"` }, { k: 'joist', h: E.DEPTH[joist], label: `${joist} joist`, v: `${E.DEPTH[joist]}"` }, { k: 'sub', h: sub, label: `${subTxt} subfloor`, v: `${sub}"` }, { k: 'wall', h: E.WALLH[w2], label: `2nd floor wall (${w2}')`, v: `${E.WALLH[w2]}"` }], total: { label: 'tall wall', v: `${fx(H)}"` } } },
       { h: 'Stud length', calc: [`${fx(H)} − 4.5 = <b>${fx(studIn)}"</b>`, `${fx(studIn)} × 0.0254 = <b>${(Math.round(studM * 100) / 100).toFixed(2)} m</b>`] },
       { h: 'Standard stud table first', t: `Table 9.23.10.1 tops out at 3.6 m. ${(Math.round(studM * 100) / 100).toFixed(2)} m is too tall → <b>${tblName}</b>.` },
-      { h: 'Snow load', tbl: K.sb1(town[0]), calc: [`${town[0]}: S<sub>s</sub> = ${town[1]}, S<sub>r</sub> = ${town[2]}`, `S = 0.55 × ${town[1]} + ${town[2]} = <b>${fx(0.55 * town[1] + town[2])} kPa</b>${snow.min ? ' → below 1.0, use 1.0' : ''}`, `table block → <b>${snow.col.toFixed(1)}</b>`] },
-      { h: 'Stud length row', t: lr ? `Rows 3.8 / 4.2 / 4.6 / 5.0 / 5.3 / 5.6. ${(Math.round(studM * 100) / 100).toFixed(2)} m → <b>${lr.toFixed(1)}</b>.` : `${(Math.round(studM * 100) / 100).toFixed(2)} m is longer than the last row (5.6 m). The table can't be used → <b>N/A</b>.` },
-      { h: 'Wind', t: `SB-1 q 1/50 for ${town[0]} = <b>${town[4].toFixed(2)}</b> → column <b>${wc.toFixed(2)}</b>.` },
-      { h: 'Supported roof length', calc: [`${width}' ÷ 2 = ${width / 2}'`, `${width / 2} × 0.3048 = <b>${roofM.toFixed(2)} m</b> → column <b>${rl.toFixed(1)}</b>`] },
+      { h: 'Snow load', dia: { type: 'ladder', label: 'Specified snow load S (kPa)', x: Math.max(snow.raw, 0.6), xLabel: fx(0.55 * town[1] + town[2]), steps: [1, 1.5, 2, 2.5, 3], pick: snow.col, dp: 1, arcTxt: snow.min ? 'minimum is 1.0' : undefined }, tbl: K.sb1(town[0]), calc: [`${town[0]}: S<sub>s</sub> = ${town[1]}, S<sub>r</sub> = ${town[2]}`, `S = 0.55 × ${town[1]} + ${town[2]} = <b>${fx(0.55 * town[1] + town[2])} kPa</b>${snow.min ? ' → below 1.0, use 1.0' : ''}`, `table block → <b>${snow.col.toFixed(1)}</b>`] },
+      { h: 'Stud length row', dia: { type: 'ladder', label: 'Stud length (m)', x: Math.round(studM * 100) / 100, xLabel: (Math.round(studM * 100) / 100).toFixed(2), steps: [3.8, 4.2, 4.6, 5.0, 5.3, 5.6], pick: lr, dp: 1 }, t: lr ? `Rows 3.8 / 4.2 / 4.6 / 5.0 / 5.3 / 5.6. ${(Math.round(studM * 100) / 100).toFixed(2)} m → <b>${lr.toFixed(1)}</b>.` : `${(Math.round(studM * 100) / 100).toFixed(2)} m is longer than the last row (5.6 m). The table can't be used → <b>N/A</b>.` },
+      { h: 'Wind', t: `SB-1 q 1/50 for ${town[0]} = <b>${town[4].toFixed(2)}</b> → column <b>${wc.toFixed(2)}</b>.`, dia: { type: 'ladder', label: 'Hourly wind pressure, 1/50 (kPa)', x: town[4], xLabel: town[4].toFixed(2), steps: [0.4, 0.45, 0.5, 0.6], pick: wc, dp: 2 } },
+      { h: 'Supported roof length', calc: [`${width}' ÷ 2 = ${width / 2}'`, `${width / 2} × 0.3048 = <b>${roofM.toFixed(2)} m</b> → column <b>${rl.toFixed(1)}</b>`], dia: { type: 'tallroof', spanTxt: `${width}'`, halfTxt: `${width / 2}' = ${roofM.toFixed(2)} m`, pickTxt: `use the ${rl.toFixed(1)} column` } },
       r.na
         ? { h: 'Read the table', t: lr ? 'The cell is blank (–): nothing in Part 9 works → <b>N/A (engineered)</b>.' : 'No row for this stud length → <b>N/A (engineered)</b>.', tbl: lr ? { id: brick ? 'TTallA' : 'TTallB', S: snow.col, row: r.rowI, col: r.colI } : null }
         : { h: 'Read the table', t: `Block ${snow.col.toFixed(1)} → row ${lr.toFixed(1)} → wind ${wc.toFixed(2)} → roof ${rl.toFixed(1)} → <b>${r.letter}</b>.`, tbl: { id: brick ? 'TTallA' : 'TTallB', S: snow.col, row: r.rowI, col: r.colI }, rule: 'tallRead' },

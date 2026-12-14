@@ -66,7 +66,7 @@ function scenarioPanel(sc) {
 INIT.practice = (root) => {
   root.innerHTML = `
   <div class="head"><h2><small>Section 4 · Individual practice</small>Practice like the test</h2>
-  <p>Every building is new: random city, spans, wall heights and roof type, checked against the real span tables. Answers are written the way the quizzes want them (e.g. <span class="mono">2x10 @ 16" OC</span>, <span class="mono">4-2x10</span>, <span class="mono">80 x 228</span>, <span class="mono">W200 x 21</span>, <span class="mono">N/A</span>).</p></div>
+  <p>A new building every time. Type answers like the quizzes: <span class="mono">2x10 @ 16" OC</span>, <span class="mono">4-2x10</span>, <span class="mono">N/A</span>.</p></div>
   <div class="subtabs" role="tablist">
     <button class="chip" data-p="build" aria-pressed="true">Building section</button>
     <button class="chip" data-p="code" aria-pressed="false">Code lookups</button>

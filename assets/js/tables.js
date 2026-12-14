@@ -18,7 +18,7 @@ const TLIST = [
 ];
 INIT.tables = (root) => {
   root.innerHTML = `<div class="head"><h2><small>Section 3 · Tables &amp; SB-1</small>The tables you'll use on the test</h2>
-    <p>Each table is shown two ways: a clean interactive copy with a <b>span finder</b>, and the original page cut from your print package. Tap any page image to enlarge it.</p></div>
+    <p>Pick a table on the left. Type your numbers to find the cell, or tap the page image to see the original.</p></div>
     <div class="tlayout"><nav class="tnav sheet pad" aria-label="Tables">${TLIST.map(t => `<button type="button" data-t="${t.id}" aria-pressed="false"><b>${t.name}</b><span>${t.sub}</span></button>`).join('')}</nav><div id="tb-view" style="min-width:0"></div></div>`;
   const view = $('#tb-view', root);
   const open = (id, arg) => { $$('.tnav button', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id)); renderT(view, id, arg); store.set('tbl', id); };

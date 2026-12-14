@@ -5,7 +5,7 @@ global.window = global;
 global.DATA = require(path.join(ROOT, 'assets/js/data.js'));
 global.ENG = require(path.join(ROOT, 'assets/js/engine.js'));
 const E = global.ENG, D = global.DATA;
-for (const f of ['asg-kit.js', 'asg-a1.js', 'asg-a2.js', 'asg-a3.js', 'asg-tw.js', 'asg-rv.js', 'asg-kn.js'])
+for (const f of ['asg-kit.js', 'asg-a1.js', 'asg-a2.js', 'asg-a3.js', 'asg-tw.js', 'asg-rv.js', 'asg-kn.js', 'dia.js', 'asg-dia.js'])
   vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'assets/js', f), 'utf8'), { filename: f });
 const ASG = global.ASG;
 let fails = 0, checks = 0;

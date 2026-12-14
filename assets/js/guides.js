@@ -113,11 +113,56 @@ const CONVENTIONS = [
   'Shallowest = least depth; at equal depth take fewer plies / narrower glulam.',
   'Nothing in the table works → N/A or engineered.'
 ];
+
+/* pictures for the guide steps (drawn by dia.js) */
+(function () {
+  const g = id => GUIDES.find(x => x.id === id);
+  const put = (id, i, d) => { const st = g(id).steps[i]; st.dia = [].concat(st.dia || [], d); };
+  const SNOW = [1, 1.5, 2, 2.5, 3];
+  put('nav', 4, { type: 'part9', hl: 'storeys,area' });
+  put('snow', 2, { type: 'ladder', label: 'Specified snow load S (kPa)', x: 0.84, xLabel: '0.84', steps: SNOW, pick: 1, dp: 1, arcTxt: 'minimum is 1.0' });
+  put('snow', 3, { type: 'ladder', label: 'Specified snow load S (kPa)', x: 1.78, xLabel: '1.78', steps: SNOW, pick: 2, dp: 1 });
+  put('snow', 4, { type: 'ladder', label: 'Hourly wind pressure, 1/50 (kPa)', x: 0.46, xLabel: '0.46', steps: [0.4, 0.45, 0.5, 0.6], pick: 0.5, dp: 2 });
+  put('joists', 0, { type: 'widthsplit', segs: [{ label: 'wall', v: '5½"' }, { label: 'joist clear span', span: true }, { label: 'beam', v: '' }], totalTxt: '', note: 'clear span = face of support to face of support' });
+  put('joists', 4, [{ type: 'bearing', what: 'joist', memberTxt: 'joist: clear span 16\'-5"', bearTxt: '1½" (38 mm) min', supTxt: 'beam or wall at each end', note: 'add the bearing at BOTH ends' }, { type: 'ladder', label: 'Stock lengths (ft)', x: 16.67, xLabel: '16\'-8"', steps: [8, 10, 12, 14, 16, 18, 20], pick: 18, dp: 0 }]);
+  put('joists', 5, { type: 'samedepth', a: 'A: 2x12 @ 12"', b: 'B: 2x12 @ 12" too' });
+  put('joists', 6, { type: 'bridging', rows: 2, gapTxt: '1.52 m', spanTxt: '15\' = 4.57 m' });
+  put('beams', 2, { type: 'beam', A: 16.417, B: 13.167, Atxt: '16\'-5"', Btxt: '13\'-2"', colTxt: '10\'-0"', clearTxt: '9\'-8" = 2.95 m', supTxt: 'supported length ≈ half the building width' });
+  put('beams', 4, { type: 'ladder', label: 'Supported length (m): which row?', x: 4.65, xLabel: '4.65', steps: [2.4, 3.0, 3.6, 4.2, 4.8, 5.4, 6.0], pick: 4.8, dp: 1 });
+  put('studs', 1, { type: 'studwall', wall: '121.125"', stud: '116.625"' });
+  put('studs', 4, { type: 'ladder', label: 'Stud length (m)', x: 6.1, xLabel: '6.1', steps: [3.8, 4.2, 4.6, 5.0, 5.3, 5.6], pick: null, dp: 1 });
+  put('tall', 1, { type: 'tallroof', spanTxt: '36\' = 11 m', halfTxt: '5.5 m' });
+  put('tall', 3, { type: 'ladder', label: 'Stud length (m): which row?', x: 5.07, xLabel: '5.07', steps: [3.8, 4.2, 4.6, 5.0, 5.3, 5.6], pick: 5.3, dp: 1 });
+  put('lintels', 1, { type: 'lintel', kind: 'window', trim: 1, unitTxt: '72"', rsoTxt: '74"', totTxt: '77"' });
+  put('lintels', 4, { type: 'tallroof', spanTxt: '34\' = 10.36 m', halfTxt: '', pickTxt: 'over 9.8 m (32\') → table N/A' });
+  put('rafters', 3, { type: 'roofforces', focus: 'ceiling' });
+  put('roofj', 1, { type: 'rafterspan', widthTxt: '30\'', spanTxt: '15\' = 4.57 m' });
+  put('stairs', 2, { type: 'stairs', n: 16, rise: 7.563, run: 10.04, totalTxt: '121"', riserTxt: '7.563" = 192.1 mm' });
+  put('stairs', 4, { type: 'headroom', txt: '1 950 mm (house) · 2 050 mm (public)' });
+  put('openings', 0, { type: 'opening', headerTxt: 'header', trimTxt: 'trimmers' });
+  put('openings', 1, { type: 'opening', headerTxt: '1.27 m → 2 ply', trimTxt: '' });
+  put('openings', 2, { type: 'opening', headerTxt: '1.27 m', trimTxt: 'header > 800 mm → 2 ply trimmers' });
+  put('openings', 4, { type: 'cantilever', backTxt: '6 × 21" = 126"', cantTxt: 'cantilever 21"', wallTxt: '2x6 wall' });
+
+  /* the 10 rules as a picture guide, first in the list */
+  GUIDES.unshift({ id: 'rules', title: 'The 10 rules that cost marks', sub: 'Learn these first: one picture each', grp: '',
+    steps: [
+      { h: 'No grade given? Use SPF No. 1/No. 2', t: 'Every assignment assumes spruce-pine-fir, No. 1/No. 2 rows.', dia: { type: 'stamp', hl: 'species,grade', note: 'read the S-P-F, No. 1/No. 2 rows' } },
+      { h: 'Snow: S = 0.55 × Ss + Sr, then round UP', t: 'Never below 1.0 kPa.', dia: { type: 'ladder', label: 'Specified snow load S (kPa)', x: 1.78, xLabel: '1.78', steps: SNOW, pick: 2, dp: 1 } },
+      { h: 'Supported length ≈ half the building width', t: 'Then round up to the table row.', dia: { type: 'ladder', label: 'Supported length (m): which row?', x: 4.65, xLabel: '4.65', steps: [2.4, 3.0, 3.6, 4.2, 4.8, 5.4, 6.0], pick: 4.8, dp: 1 } },
+      { h: 'Beam clear span = column spacing − 100 mm', t: 'Part 9 assumes a 100 mm (4") column.', dia: { type: 'beam', A: 15.25, B: 15.25, Atxt: '15\'-3"', Btxt: '15\'-3"', colTxt: '8\'-0"', clearTxt: '7\'-8" = 2.34 m', supTxt: 'half of 30\'-6" = 4.65 m → row 4.8' } },
+      { h: 'Stud length = wall height − 4½"', t: 'Compare the stud length with the table, not the wall height.', dia: { type: 'studwall', wall: '109.125"', stud: '104.625"' } },
+      { h: 'Lintel: unit + 2" = clear span; add trimmers for the total', t: '1 trimmer each end up to 3 m, 2 each end over 3 m.', dia: { type: 'lintel', kind: 'door', trim: 1, unitTxt: '36"', rsoTxt: '38"', totTxt: '41"' } },
+      { h: 'Joists on both sides of a beam keep the same depth', t: 'Same spacing too, if you can.', dia: { type: 'samedepth', a: 'A: 2x12 @ 12"', b: 'B: 2x12 @ 12" too' } },
+      { h: 'Order length: add bearing, round up to 2-ft lengths', t: '16\'-5" + 1½" + 1½" = 16\'-8" → order 18\'.', dia: { type: 'ladder', label: 'Stock lengths (ft)', x: 16.67, xLabel: '16\'-8"', steps: [8, 10, 12, 14, 16, 18, 20], pick: 18, dp: 0 } },
+      { h: 'Shallowest = least depth', t: 'A 5-2x8 (7¼") beats a 3-2x10 (9¼"). Same depth? Take fewer plies or the narrower glulam.', dia: { type: 'shallow' } },
+      { h: 'Nothing in the table works? N/A or engineered', t: 'Past the last row or column = the table does not cover it.', dia: { type: 'ladder', label: 'Stud length (m)', x: 6.1, xLabel: '6.1', steps: [3.8, 4.2, 4.6, 5.0, 5.3, 5.6], pick: null, dp: 1 } }
+    ],
+    gotchas: [['test', 'Each of these has cost marks on a past test. Say the rule out loud before you look anything up.']] });
+})();
 INIT.guides = (root) => {
   root.innerHTML = `<div class="head"><h2><small>Section 2 · How-to</small>How to solve each kind of question</h2>
-    <p>Pick a problem type. Each guide is a short chain of steps with the exact table or figure you need at that step.</p></div>
-    <div class="sheet pad" style="margin-bottom:14px"><div class="row" style="margin-bottom:8px"><h3 class="grow">The 10 conventions that cost marks</h3><span class="tag test">Test convention</span></div>
-    <ol style="margin:0;padding-left:22px;display:grid;gap:3px;columns:2 320px;column-gap:28px">${CONVENTIONS.map(c => `<li style="break-inside:avoid">${c}</li>`).join('')}</ol></div>
+    <p>Pick a kind of question. Each guide is a few short steps, each with a picture or the table you need.</p></div>
     <div class="gcards" id="gd-cards">${GUIDES.map(g => `<button class="gcard" type="button" data-g="${g.id}" aria-pressed="false"><b>${g.title}</b><span class="small muted">${g.sub}</span></button>`).join('')}</div>
     <div id="gd-view" style="margin-top:16px"></div>`;
   const view = $('#gd-view', root);
@@ -126,13 +171,13 @@ INIT.guides = (root) => {
     $$('.gcard', root).forEach(c => c.setAttribute('aria-pressed', c.dataset.g === g.id));
     store.set('guide', g.id);
     view.innerHTML = `<div class="layout-2 l2b">
-      <div><h3 style="font-size:1.8rem;margin-bottom:12px">${g.title}</h3><div class="flow">${g.steps.map(s => `<div class="fstep"><div class="fbody"><h4>${s.h}</h4><div>${s.t}</div>${s.tbl ? renderTable(s.tbl) : ''}${s.img ? imgTag(s.img) : ''}</div></div>`).join('')}</div></div>
+      <div><h3 style="font-size:1.8rem;margin-bottom:12px">${g.title}</h3><div class="flow">${g.steps.map(s => `<div class="fstep"><div class="fbody"><h4>${s.h}</h4><div>${s.t}</div>${s.dia ? [].concat(s.dia).map(DIA.render).join('') : ''}${s.tbl ? renderTable(s.tbl) : ''}${s.img ? imgTag(s.img) : ''}</div></div>`).join('')}</div></div>
       <div class="stick" style="display:grid;gap:12px"><div class="sheet pad" style="display:grid;gap:10px"><h4>Watch out</h4><div class="gotchas">${g.gotchas.map(x => `<div class="gotcha"><span class="tag ${x[0]}">${x[0] === 'test' ? 'Test' : 'Real world'}</span><span class="small">${x[1]}</span></div>`).join('')}</div></div>
       ${(g.extraImg || []).map(k => `<div class="sheet pad">${imgTag(k)}</div>`).join('')}
-      <div class="sheet pad" style="display:grid;gap:8px"><h4>Try it</h4><p class="small muted">Questions of this type on a fresh building.</p><button class="btn pri" type="button" id="gd-try">Practice ${esc(g.grp)}</button></div></div></div>`;
-    $('#gd-try', view).onclick = () => goTo('practice', () => { if (g.grp === 'Code lookup') PRACTICE.open('code'); else { buildOpts.group = g.grp; PRACTICE.open('build'); } });
+      ${g.grp ? `<div class="sheet pad" style="display:grid;gap:8px"><h4>Try it</h4><p class="small muted">Questions of this type on a fresh building.</p><button class="btn pri" type="button" id="gd-try">Practice ${esc(g.grp)}</button></div>` : ''}</div></div>`;
+    if (g.grp) $('#gd-try', view).onclick = () => goTo('practice', () => { if (g.grp === 'Code lookup') PRACTICE.open('code'); else { buildOpts.group = g.grp; PRACTICE.open('build'); } });
   };
   $$('.gcard', root).forEach(c => c.onclick = () => { open(c.dataset.g); view.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  open(store.get('guide', 'joists'));
+  open(store.get('guide', 'rules'));
 };
 

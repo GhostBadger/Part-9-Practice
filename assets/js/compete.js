@@ -2,7 +2,7 @@
 INIT.compete = (root) => {
   const G = { players: store.get('players', ['George', 'Player 2']).map(n => ({ name: n, score: 0 })), round: 0, src: store.get('csrc', { build: true, code: true }), group: 'All', target: 0, q: null, solved: false, t0: 0, tick: null, log: [] };
   root.innerHTML = `<div class="head"><h2><small>Section 5 · Competition mode</small>First to solve it</h2>
-    <p>One screen, everyone with their own code book. When someone has the answer, click their name and type it in. Right = 1 point. Wrong = back to solving.</p></div><div id="cp-body"></div>`;
+    <p>One screen, everyone with a code book. First to solve clicks their name and types the answer. Right = 1 point.</p></div><div id="cp-body"></div>`;
   const body = $('#cp-body', root);
   const savePlayers = () => store.set('players', G.players.map(p => p.name));
 

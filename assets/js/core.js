@@ -25,9 +25,11 @@ const IMG = {
   'tw-tableA': ['Table 9.23.10.1-A marked up by the teacher (answer D)', 'F25 Tall Wall Example'], 'tw-step4': ['Stucco → Table 9.23.10.1-B (answer B)', 'F25 Tall Wall Example'],
   'fig-treads': ['Figure A-9.8.4-A Types of treads', 'Appendix A'], 'fig-steps': ['Figure A-9.8.4-B Elements of steps', 'Appendix A'], 'fig-splice': ['Figure A-9.23.8.3 Joints in built-up beams', 'Appendix A']
 };
+/* image source: inlined data (standalone build) or the img/ folder */
+const imgSrc = k => (window.IMGDATA && window.IMGDATA[k]) || 'img/' + k + '.webp';
 function imgTag(key, extra = '') {
   const m = IMG[key] || [key, ''];
-  return `<figure style="margin:0" ${extra}><img class="cut" loading="lazy" src="img/${key}.webp" alt="${esc(m[0])}" data-zoom="1"><figcaption class="tcap">${esc(m[0])}${m[1] ? ' · <span class="muted">' + esc(m[1]) + '</span>' : ''}</figcaption></figure>`;
+  return `<figure style="margin:0" ${extra}><img class="cut" loading="lazy" src="${imgSrc(key)}" alt="${esc(m[0])}" data-zoom="1"><figcaption class="tcap">${esc(m[0])}${m[1] ? ' · <span class="muted">' + esc(m[1]) + '</span>' : ''}</figcaption></figure>`;
 }
 document.addEventListener('click', e => {
   const im = e.target.closest('img[data-zoom]');
@@ -176,6 +178,76 @@ function renderTable(ref) {
   }
   return '';
 }
+/* ---------- compact table slices for the Study tab: only the rows/columns you need ---------- */
+function renderTableSlice(ref) {
+  if (!ref) return '';
+  const E = E_(), D = E.D; const span = ref.span;
+  const full = renderTable(ref);
+  const f2 = v => typeof v === 'number' ? v.toFixed(2) : v;
+  const td = (v, hit, path) => `<td class="${hit ? 'hit' : path ? 'path' + (span != null && typeof v === 'number' && v < span - 1e-9 ? ' fail' : '') : ''}">${v == null ? '–' : f2(v)}</td>`;
+  const imgOf = { TA: 'tA', TH: 'tH', TI: 'tI', TJ: 'tJ', TK: 'tK', TSteel: 'tSteel', TL: 'tL', TLintel: 'tLintel', TStud: 'tStud', TTallA: 'tTallA', TTallB: 'tTallB' };
+  const wrap = (cap, table, note) => `<div class="tslice"><div class="tsl-cap">${cap}</div><div class="tscroll"><table class="ct sl">${table}</table></div>${note ? `<p class="tcap">${note}</p>` : ''}<div class="tsl-links"><details class="tfull"><summary>Show the whole table</summary>${full}</details>${imgOf[ref.id] ? `<a href="#" data-img="${imgOf[ref.id]}">See the real page</a>` : ''}</div></div>`;
+  const spanNote = span != null ? `Looking for <b>${span.toFixed(2)} m</b> or more. Crossed-out values are too short.` : '';
+  if (ref.id === 'TA') {
+    const cases = ['with strapping', 'with bridging', 'with strapping and bridging'];
+    if (ref.col == null && ref.rowPath) {
+      const r = ref.row; const row = D.TA.v[r];
+      const t = `<tr><th rowspan="2">Size</th>${cases.map(c => `<th colspan="3">${c}</th>`).join('')}</tr><tr>${[0, 1, 2].map(() => ['12"', '16"', '24"'].map(x => `<th>${x}</th>`).join('')).join('')}</tr><tr><td class="rh hrow">${E.SIZES[r]}</td>${row.map(v => td(v, false, true)).join('')}</tr>`;
+      return wrap(`Table 9.23.4.2-A, floor joists: the ${E.SIZES[r]} row`, t, spanNote);
+    }
+    const g = Math.floor(ref.col / 3);
+    let t = `<tr><th>Size</th>${['12" (300)', '16" (400)', '24" (600)'].map((x, j) => `<th class="${g * 3 + j === ref.col ? 'hcol' : ''}">${x}</th>`).join('')}</tr>`;
+    E.SIZES.forEach((sz, ri) => { t += `<tr><td class="rh${ri === ref.row ? ' hrow' : ''}">${sz}</td>${[0, 1, 2].map(j => { const ci = g * 3 + j; return td(D.TA.v[ri][ci], ri === ref.row && ci === ref.col, ci === ref.col && (ref.row == null || ri <= ref.row)); }).join('')}</tr>`; });
+    return wrap(`Table 9.23.4.2-A, floor joists ${cases[g]} (SPF, max span in m)`, t, spanNote);
+  }
+  if (ref.id === 'TH' || ref.id === 'TI' || ref.id === 'TJ') {
+    const tb = D[ref.id]; const r = ref.row; const nm = { TH: '1 floor', TI: '2 floors', TJ: '3 floors' }[ref.id];
+    let t = `<tr><th>Beam</th><th class="hcol">Max span (m)</th></tr>`;
+    tb.sizes.forEach((sz, ci) => { t += `<tr><td class="rh${ci === ref.col ? ' hrow' : ''}">${sz.replace('-', ' – ')}</td>${td(tb.v[r][ci], ci === ref.col, ref.col == null || ci <= ref.col)}</tr>`; });
+    return wrap(`Table 9.23.4.2-${ref.id[1]}, built-up beams carrying ${nm}: the <b>${tb.rows[r].toFixed(1)} m</b> supported-length row`, t, spanNote);
+  }
+  if (ref.id === 'TK') {
+    const st = ref.storeys, r = ref.row; let order = 0, hitOrder = -1; const ord = {};
+    D.TK.depths.forEach((d, di) => [80, 130].forEach(w => { ord[di + '-' + w] = order; if (di === ref.col && w === ref.w) hitOrder = order; order++; }));
+    let t = `<tr><th>Depth (mm)</th><th>80 wide</th><th>130 wide</th></tr>`;
+    D.TK.depths.forEach((d, di) => { t += `<tr><td class="rh${di === ref.col ? ' hrow' : ''}">${d}</td>${[80, 130].map(w => { const v = D.TK.v[st + '-' + w][r][di]; const o = ord[di + '-' + w]; return td(v, o === hitOrder, hitOrder < 0 || o <= hitOrder); }).join('')}</tr>`; });
+    return wrap(`Table 9.23.4.2-K, glulam, ${st} storey${st > 1 ? 's' : ''} supported: the <b>${D.TK.rows[r].toFixed(1)} m</b> row`, t, spanNote + ' Read across each depth (80, then 130) before going deeper.');
+  }
+  if (ref.id === 'TSteel' && ref.col != null && D.TSteel.v[String(ref.storeys)]) {
+    const st = ref.storeys, c = ref.col; const tb = D.TSteel.v[String(st)];
+    let t = `<tr><th>Section</th><th class="hcol">Max span (m)</th></tr>`;
+    D.TSteel.sections.forEach((sec, ri) => { t += `<tr><td class="rh${ri === ref.row ? ' hrow' : ''}">${sec}</td>${td(tb[ri][c], ri === ref.row, ref.row == null || ri <= ref.row)}</tr>`; });
+    return wrap(`Table 9.23.4.3, steel beams, ${st === 1 ? 'one storey' : 'two storeys'}: the <b>${D.TSteel.rows[c].toFixed(1)} m</b> column`, t, spanNote);
+  }
+  if (ref.id === 'TL') {
+    let t = `<tr><th>Ridge beam</th><th class="hcol">Max span (m)</th></tr>`;
+    D.TL.sizes.forEach((sz, ri) => { t += `<tr><td class="rh${ri === ref.row ? ' hrow' : ''}">${sz.replace('-', ' – ')}</td>${td(D.TL.v[ri][ref.col], ri === ref.row, ref.row == null || ri <= ref.row)}</tr>`; });
+    return wrap(`Table 9.23.4.2-L, built-up ridge beams: the <b>${E.SCOLS[ref.col].toFixed(1)} kPa</b> column`, t, spanNote);
+  }
+  if (ref.id === 'TLintel') {
+    const tb = D.TLintel.v[ref.load];
+    let t = `<tr><th>Lintel</th><th class="hcol">Max span (m)</th></tr>`;
+    D.TLintel.sizes.forEach((sz, ri) => { t += `<tr><td class="rh${ri === ref.row ? ' hrow' : ''}">${sz.replace('-', ' – ')}</td>${td(tb[ri][ref.col], ri === ref.row, ref.row == null || ri <= ref.row)}</tr>`; });
+    return wrap(`Table 9.23.12.3-C, SPF lintels: "${E.LOADNAME[ref.load]}", ${ref.col === 5 ? 'interior walls' : `<b>${E.SCOLS[ref.col].toFixed(1)} kPa</b> column`}`, t, spanNote);
+  }
+  if (ref.id === 'TStud') {
+    const names = { roof: 'roof and ceiling only', roof1: 'roof + 1 floor', roof2: 'roof + 2 floors', roof3: 'roof + 3 floors' };
+    const rows = D.TStud.ext[ref.loads]; const best = E.stud(ref.loads, ref.len);
+    let t = `<tr><th>Stud</th><th>Max spacing</th><th>Good up to</th></tr>`;
+    rows.forEach(r => { const std = r[0] !== '2x3' && r[0] !== '3x4'; const fits = ref.len != null && ref.len <= r[2] + 1e-9; const isBest = !best.na && best.size === r[0] && best.spacing === r[1];
+      t += `<tr class="${std ? '' : 'dim'}"><td class="rh${isBest ? ' hrow' : ''}">${r[0]}</td><td class="${isBest ? 'hit' : ''}">${r[1]}" (${E.SPMM[r[1]]})</td><td class="${fits ? 'okc' : 'path fail'}">${r[2].toFixed(1)} m</td></tr>`; });
+    return wrap(`Table 9.23.10.1, exterior walls holding the <b>${names[ref.loads]}</b>`, t, ref.len != null ? `Stud length <b>${ref.len.toFixed(2)} m</b>. Green = tall enough. Greyed rows (2x3, 3x4) aren't standard sizes.` : '');
+  }
+  if (ref.id === 'TTallA' || ref.id === 'TTallB') {
+    const t = D[ref.id]; const S = Number(ref.S); const blk = t.v[String(S)];
+    const wi = ref.col != null ? ref.col % 4 : null, rj = ref.col != null ? Math.floor(ref.col / 4) : null;
+    let h = `<tr><th colspan="1" class="wr tw-w">Wind (1/50), kPa</th>${t.wind.map((w, j) => `<th colspan="2" class="${j === wi ? 'tw-w' : ''}">${w.toFixed(2)}</th>`).join('')}</tr>`;
+    h += `<tr><th class="wr tw-l">Stud length, m</th>${t.wind.map((w, j) => [0, 1].map(r => `<th class="${j === wi && r === rj ? 'tw-r' : ''}">roof ${t.roofLen[r].toFixed(1)}</th>`).join('')).join('')}</tr>`;
+    t.studLen.forEach((L, ri) => { h += `<tr><td class="rh${ri === ref.row ? ' tw-l' : ''}">${L.toFixed(1)}</td>`; for (let j = 0; j < 4; j++) for (let r = 0; r < 2; r++) { const v = blk[ri][r * 4 + j]; const hit = ri === ref.row && j === wi && r === rj; const path = !hit && ((ri === ref.row && (j < wi || (j === wi && r < rj))) || (j === wi && r === rj && ri < ref.row)); h += `<td class="${hit ? 'hit' : path ? 'path' : ''}">${v === 'NA' ? '–' : v}</td>`; } h += '</tr>'; });
+    return wrap(`Table 9.23.10.1-${ref.id === 'TTallA' ? 'A (brick veneer)' : 'B (siding)'}: the <span class="sw sw-s">${S.toFixed(1)} kPa</span> snow block`, h, 'A = 2x6 @ 16" · B = 2x6 @ 12" · C = two 2x6 @ 16" · D = two 2x6 @ 12" · – = N/A');
+  }
+  return full;
+}
 function cellN(v, ri, ci, ref, path) {
   const hit = ri === ref.row && ci === ref.col;
   const fail = path && ref.span != null && v < ref.span;
@@ -184,7 +256,7 @@ function cellN(v, ri, ci, ref, path) {
 function wrapT(table, img) { return `<div class="tscroll">${table}</div>` + (img ? `<p class="tcap"><a href="#" data-img="${img}">See the original page from the print package</a></p>` : ''); }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-img]'); if (!a) return; e.preventDefault();
-  const tmp = h(`<img data-zoom="1" src="img/${a.dataset.img}.webp" alt="${esc((IMG[a.dataset.img] || [a.dataset.img])[0])}">`);
+  const tmp = h(`<img data-zoom="1" src="${imgSrc(a.dataset.img)}" alt="${esc((IMG[a.dataset.img] || [a.dataset.img])[0])}">`);
   document.body.appendChild(tmp); tmp.click(); tmp.remove();
 });
 

@@ -5,23 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Part 9 Framing Lab · ENGR 3017</title>
 <meta name="description" content="Study site for ENGR 3017 Wood Design (OBC Part 9 framing): every assignment worked step by step, tall wall studs, tables, practice and a group competition mode.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/dia.css">
 <link rel="stylesheet" href="assets/asg.css">
 </head>
 <body>
 <header class="tb">
   <div class="wrap">
-    <div class="brand"><b>Part 9 <span>Framing</span> Lab</b><small>ENGR 3017 · Wood design · 2024 OBC</small></div>
+    <a class="brand" href="#asg" aria-label="Part 9 Framing Lab, home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="20" width="26" height="8" rx="2" fill="#FFE45C"/><path d="M5 5h22M5 8h22M5 27h22M7 8v19M13 8v19M19 8v19M25 8v19" stroke="#1D2A3A" stroke-width="2" stroke-linecap="round" fill="none"/></svg><b>Part 9 Framing Lab</b></a>
     <nav class="tabs" role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" data-v="asg"><i>★</i>Assignments</button>
-      <button class="tab" role="tab" data-v="glossary"><i>1</i>Glossary 3D</button>
-      <button class="tab" role="tab" data-v="guides"><i>2</i>How-to</button>
-      <button class="tab" role="tab" data-v="tables"><i>3</i>Tables &amp; SB-1</button>
-      <button class="tab" role="tab" data-v="practice"><i>4</i>Practice</button>
-      <button class="tab" role="tab" data-v="compete"><i>5</i>Compete</button>
+      <button class="tab" role="tab" data-v="asg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13a2 2 0 0 0-2-2H4z M20 4.5h-6.5A2.5 2.5 0 0 0 11 7v13a2 2 0 0 1 2-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Study</span></button>
+      <button class="tab" role="tab" data-v="glossary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 20v-5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>3D house</span></button>
+      <button class="tab" role="tab" data-v="guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M6 6h10l3 2.5L16 11H6zM18 13H8l-3 2.5L8 18h10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>How-to</span></button>
+      <button class="tab" role="tab" data-v="tables"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15M15 4.5v15" stroke="currentColor" stroke-width="1.4"/></svg><span>Tables</span></button>
+      <button class="tab" role="tab" data-v="practice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Practice</span></button>
+      <button class="tab" role="tab" data-v="compete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v4a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Compete</span></button>
     </nav>
   </div>
 </header>
@@ -33,7 +32,7 @@
   <section class="view" id="v-tables"></section>
   <section class="view" id="v-practice"></section>
   <section class="view" id="v-compete"></section>
-  <footer>Tables and figures are cut from the course OBC print package (2024 Building Code Compendium), SB-1, the assignment answer keys and course handouts. Built for studying: always confirm against your own code book.</footer>
+  <footer>Tables and figures come from the course print package (2024 Building Code Compendium), SB-1, the answer keys and course handouts. Always check against your own code book.</footer>
 </main>
 
 <script src="assets/vendor/three.min.js"></script>
@@ -41,6 +40,7 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/engine.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/dia.js"></script>
 <script src="assets/js/asg-kit.js"></script>
 <script src="assets/js/asg-a1.js"></script>
 <script src="assets/js/asg-a2.js"></script>
@@ -48,6 +48,7 @@
 <script src="assets/js/asg-tw.js"></script>
 <script src="assets/js/asg-rv.js"></script>
 <script src="assets/js/asg-kn.js"></script>
+<script src="assets/js/asg-dia.js"></script>
 <script src="assets/js/asg.js"></script>
 <script src="assets/js/glossary3d.js"></script>
 <script src="assets/js/guides.js"></script>

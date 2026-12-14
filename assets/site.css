@@ -82,7 +82,7 @@ img.cut{display:block;max-width:100%;height:auto;border:1px solid var(--rule2);b
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,14,18,.82);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb img{max-width:100%;max-height:100%;background:#fff;border-radius:4px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-.lb button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));background:#fff;color:#111;border:0;border-radius:4px;padding:6px 12px;font-weight:700;cursor:pointer}
+.lb>button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));background:#fff;color:#111;border:0;border-radius:4px;padding:6px 12px;font-weight:700;cursor:pointer}
 /* code tables */
 .tscroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule2);border-radius:4px;background:var(--sheet)}
 table.ct{border-collapse:collapse;font-family:var(--f-mono);font-size:.78rem;font-variant-numeric:tabular-nums;width:max-content;min-width:100%}
