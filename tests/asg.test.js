@@ -5,7 +5,7 @@ global.window = global;
 global.DATA = require(path.join(ROOT, 'assets/js/data.js'));
 global.ENG = require(path.join(ROOT, 'assets/js/engine.js'));
 const E = global.ENG, D = global.DATA;
-for (const f of ['asg-kit.js', 'asg-a1.js', 'asg-a2.js', 'asg-a3.js', 'asg-tw.js'])
+for (const f of ['asg-kit.js', 'asg-a1.js', 'asg-a2.js', 'asg-a3.js', 'asg-tw.js', 'asg-rv.js'])
   vm.runInThisContext(fs.readFileSync(path.join(ROOT, 'assets/js', f), 'utf8'), { filename: f });
 const ASG = global.ASG;
 let fails = 0, checks = 0;
@@ -94,6 +94,39 @@ ok(E.spanTable5(D.TRafter, 2, 6.1, 16).size === '2x12' && E.spanTable5(D.TRafter
 ok(D.TRoofJ.v[4][9] === 5.85 && D.TC.v[3][2] === 6.52, 'A3 Q46-47');
 ok(Q('a1', 44) && Q('a3', 61) && Q('a2', 37), 'question counts reach the last numbers');
 ok(A('a1').groups.reduce((n, g) => n + g.qs.length, 0) === 44 && A('a2').groups.reduce((n, g) => n + g.qs.length, 0) === 37 && A('a3').groups.reduce((n, g) => n + g.qs.length, 0) === 61, 'A1 44, A2 37, A3 61 questions');
+
+/* review + quiz answers must match the printed keys */
+const KEYS = {
+  rv: { '1.1': '2x12 SPF#2 @ 12" OC', '1.5': '4 - 2x10 SPF #2', '1.6': '80 x 228', '1.17': '2x12 SPF#2 @ 24" OC', '1.18': '2x8 SPF#2 @ 24" OC', '1.19': '2x10 SPF#2 @ 24" OC', '1.20': '2x8 SPF#2 @ 24" OC', '1.23': 'engineered', '1.26': '2 - 2x10 SPF#2',
+        '2.1': '2x12 SPF#2 @ 16" OC', '2.3': '4 - 2x8 SPF #2', '2.5': '80 x 228', '2.7': '2x6 @ 16" OC', '2.9': '2x6 @ 24" OC', '2.10': '4 - 2x12 SPF #2', '2.11': '130 x 228', '2.12': '2x12 SPF#2 @ 16" OC', '2.13': '5 - 2x12 SPF #2', '2.14': '2x10 SPF#2 @ 24" OC', '2.17': '2 - 2x10 SPF#2', '2.20': '2 - 2x12 SPF#2',
+        '3.1': '2x12 SPF#2 @ 12" OC', '3.3': 'N/A', '3.4': '130 x 304', '3.6': '2x6 @ 16" OC', '3.8': '2x6 @ 24" OC', '3.9': '2x12 SPF#2 @ 12" OC', '3.12': '2x4 @ 24" OC', '3.17': '2-2x6 SPF#2 @ 12" OC', '3.20': 'N/A', '3.23': 'N/A',
+        '1.14': '2x6 @ 24" OC', '1.16': '2x4 @ 24" OC', '1.11': '2 - 2x12 SPF#2', '1.12': '2 - 2x12 SPF#2', '2.26': '2 - 2x12 SPF#2', '2.27': '2 - 2x12 SPF#2' },
+  qz: { A4: 'N/A', A5: '130 x 342', A6: 'W200 x 21', B4: 'N/A', B5: '130 x 304', B6: 'W200 x 21', A1: '2x12', B1: '2x10', A2: 'N/A', B2: '5-2x12', A3: '130 x 304', B3: '130 x 266' }
+};
+const NUMKEYS = { rv: { '1.2': [18], '1.4': [14], '1.7': [14, 7.491], '1.13': [44.625], '1.15': [116.625], '1.21': [110], '1.22': [113], '1.24': [74], '1.25': [77], '2.2': [16], '2.4': [9], '2.6': [92.625], '2.8': [116.625], '2.15': [74], '2.16': [77], '2.18': [86], '2.19': [89], '2.21': [133], '2.22': [17, 7.824], '3.2': [18], '3.5': [104.625], '3.7': [92.625], '3.10': [18], '3.11': [92.625], '3.13': [1.89], '3.14': [0.5], '3.15': [206.125], '3.16': [201.625], '3.18': [74], '3.19': [77], '3.21': [86], '3.22': [89], '3.24': [109], '3.25': [16, 6.813] } };
+for (const [sid, map] of Object.entries(KEYS)) for (const [n, txt] of Object.entries(map)) {
+  const set = A(sid); let q = null; for (const g of set.groups) { q = g.qs.find(x => String(x.n) === n) || q; }
+  if (sid === 'qz') { /* quiz numbers repeat per group: check every group with that label */
+    const hits = set.groups.filter(g => g.title.startsWith(n[0] === 'A' ? 'Floor Beam Sizes, Quiz A' : 'Floor Beam Sizes, Quiz B') || g.title.startsWith(n[0] === 'A' ? 'Floors and Walls, Quiz A' : 'Floors and Walls, Quiz B'));
+    continue;
+  }
+  ok(q, `${sid} ${n} exists`); if (!q) continue;
+  const f = q.chk.find(c => c.t === 'mem'); ok(f && E.checkMember(txt, f.v).ok, `${sid} ${n}: key "${txt}" accepted (expects ${JSON.stringify(f && f.v)})`);
+}
+for (const [sid, map] of Object.entries(NUMKEYS)) for (const [n, vals] of Object.entries(map)) {
+  const set = A(sid); let q = null; for (const g of set.groups) { q = g.qs.find(x => String(x.n) === n) || q; }
+  ok(q, `${sid} ${n} exists`); if (!q) continue;
+  const nf = q.chk.filter(c => c.t === 'num');
+  vals.forEach((v, i) => ok(nf[i] && E.checkNum(String(v), nf[i].v, nf[i].tol, nf[i].unit).ok, `${sid} ${n}: key ${v} accepted (field ${i} expects ${nf[i] && nf[i].v})`));
+}
+const QZ = A('qz');
+const qzKey = { 'Floor Beam Sizes, Quiz A': ['5.49', '3.66', '3.56', 'N/A', '130 x 342', 'W200 x 21'], 'Floor Beam Sizes, Quiz B': ['3.96', '3.96', '3.86', 'N/A', '130 x 304', 'W200 x 21'],
+  'Floors and Walls, Quiz A': ['2x12', 'N/A', '130 x 304', 'N/A', '109.125'], 'Floors and Walls, Quiz B': ['2x10', '5-2x12', '130 x 266', 'N/A', '119'],
+  'Stair Quiz 1A': ['109.125', '16', '192.1', '15', '255', '280', '1950', '2 ply 2x12', 'engineered'], 'Stair Quiz 1B': ['121.125', '17', '192.8', '16', '255', '274', '1950', '2 ply 2x8', '2 ply 2x8'] };
+for (const g of QZ.groups) {
+  const key = Object.entries(qzKey).find(([t]) => g.title.startsWith(t)); ok(key, 'quiz group ' + g.title); if (!key) continue;
+  g.qs.forEach((q, i) => { const f = q.chk[0]; const k = key[1][i]; const r = f.t === 'mem' ? E.checkMember(k, f.v) : E.checkNum(k, f.v, f.tol, f.unit); ok(r.ok, `${g.title} #${i + 1}: key ${k} accepted (expects ${JSON.stringify(f.v)})`); });
+}
 
 /* tall wall generator */
 let na = 0;

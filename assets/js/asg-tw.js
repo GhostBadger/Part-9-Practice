@@ -37,7 +37,7 @@
   const TW_GIVEN = ['8\' ceilings on first and second floors', '2x10 floor joists on second floor with 5/8" subfloor', 'in London, Ontario', 'trusses span 36\' (from the sketch)', 'Required: specify the required tall wall studs for both brick veneer and stucco cladding.'];
 
   ASG.sets.unshift({
-    id: 'tw', code: 'TW', title: 'Tall wall studs', sub: 'The teacher\'s tall wall example, one decision at a time + a drill', badge: 'On the real test',
+    id: 'tw', code: 'TW', title: 'Tall wall studs', order: 0, sub: 'The teacher\'s tall wall example, one decision at a time + a drill', badge: 'On the real test',
     src: 'F25 Tall Wall Example · A3 Q11–23 · Test 1 review Q3',
     groups: [
       {

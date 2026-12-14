@@ -1,7 +1,7 @@
 /* ===== Assignments view: one question at a time, steps revealed one by one ===== */
 INIT.asg = (root) => {
   const E = window.ENG;
-  const sets = ASG.sets;
+  const sets = ASG.sets.slice().sort((a, b) => (a.order == null ? 9 : a.order) - (b.order == null ? 9 : b.order));
   const prog = store.get('asg:prog', {});
   const saveProg = () => store.set('asg:prog', prog);
   const keyOf = (set, q) => set.id + '-' + q.n;
@@ -120,7 +120,7 @@ INIT.asg = (root) => {
     const g = entry.g;
     if (!g.given && !g.intro && !g.img) { elGiven.innerHTML = ''; return; }
     elGiven.innerHTML = `<details class="given-d" open><summary><span class="eyebrow">${g.given ? 'Given' : 'About this part'}</span> <b>${esc(g.title)}</b></summary>
-      <div class="gv">${g.given ? `<ul class="given">${g.given.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div class="gv${g.imgWide ? ' wide' : ''}">${g.given ? `<ul class="given">${g.given.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${g.img ? `<div class="gimg">${imgTag(g.img)}</div>` : ''}</div>
       ${g.intro ? `<p class="callout blue small">${g.intro}</p>` : ''}</details>`;
   }

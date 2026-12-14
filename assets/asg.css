@@ -38,6 +38,8 @@
 .given-d .gv:has(> :only-child){grid-template-columns:1fr}
 .given-d .callout{margin-top:10px}
 .gimg img.cut{max-height:260px;width:auto}
+.given-d .gv.wide{grid-template-columns:1fr}
+.given-d .gv.wide .gimg img.cut{max-height:none;width:100%;max-width:760px}
 .qcard{background:var(--sheet);border:1px solid var(--rule2);border-radius:var(--r);padding:16px 18px;display:grid;gap:14px;box-shadow:var(--shadow)}
 .qcard.test{border-color:var(--red);box-shadow:inset 0 4px 0 var(--red),var(--shadow)}
 .qtop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}

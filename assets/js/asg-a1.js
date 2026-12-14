@@ -5,7 +5,7 @@
   const write = (t) => ({ h: 'Write the answer', t });
 
   ASG.sets.push({
-    id: 'a1', code: 'A1', title: 'Assignment 1', sub: 'Code lookups · floor joists · floor beams · detail sketch',
+    id: 'a1', code: 'A1', title: 'Assignment 1', order: 2, sub: 'Code lookups · floor joists · floor beams · detail sketch',
     src: 'A1 - F25 - Answers + A1 Helpful Hints',
     groups: [
       /* ------------------------------------------------------------------ */

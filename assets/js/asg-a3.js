@@ -7,7 +7,7 @@
   const PICK_SUP = ['nothing (top member)', 'Wall', 'Valley Rafter', 'Hip Rafter'];
 
   ASG.sets.push({
-    id: 'a3', code: 'A3', title: 'Assignment 3', sub: 'Brick ties · lintels · tall walls · roofs · snow · landings',
+    id: 'a3', code: 'A3', title: 'Assignment 3', order: 4, sub: 'Brick ties · lintels · tall walls · roofs · snow · landings',
     src: 'A3 - Stairs, Wall and Roof Framing - F25 - Answers',
     groups: [
       /* ------------------------------------------------------------------ */
